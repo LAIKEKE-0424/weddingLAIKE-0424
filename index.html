@@ -120,27 +120,27 @@
         </div>
     </nav>
 
-    <!-- 3. 首頁封面區塊（零間隔貼齊頂端，完整原比例呈現整張照片不裁切，文字置中並再往上 0.8 公分） -->
+    <!-- 3. 首頁封面區塊（等比例自適應縮放，手機放大縮小不跑版、不裁切） -->
     <header id="hero" class="relative w-full m-0 p-0 bg-creamBg overflow-hidden">
-        <div class="relative w-full m-0 p-0 leading-none">
-            <!-- 完整原比例封面圖（不裁切） -->
+        <div class="relative w-full m-0 p-0">
+            <!-- 完整原比例封面圖（隨螢幕寬度等比例縮放，不裁切） -->
             <img src="https://i.postimg.cc/Z5swr3q0/0-142.jpg"
                  alt="You-Sheng ＆ Chia-Chen 婚禮封面照片"
-                 class="w-full h-auto m-0 p-0 block select-none align-top">
+                 class="w-full h-auto max-w-full m-0 p-0 block select-none align-top">
 
-            <!-- 柔和暗角漸層遮罩，讓中央偏上的白色字體清晰立體 -->
+            <!-- 柔和暗角漸層遮罩，讓白色字體清晰立體 -->
             <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/35 to-black/65 pointer-events-none"></div>
 
-            <!-- 主視覺標題（垂直與水平皆置中，並再往上移動 0.8 公分） -->
-            <div class="absolute inset-0 z-10 flex flex-col items-center justify-center -translate-y-[0.8cm] text-center px-4 sm:px-6 max-w-4xl mx-auto leading-normal">
-                <p class="font-serifEn text-white/95 tracking-[0.28em] sm:tracking-[0.35em] text-[10px] sm:text-sm uppercase mb-1 sm:mb-2.5 drop-shadow">
+            <!-- 主視覺標題（往下移動 1 公分，並維持流體字級隨照片等比例縮放） -->
+            <div class="absolute inset-x-0 top-[calc(44%+1cm)] -translate-y-1/2 z-10 flex flex-col items-center justify-center text-center px-[4vw] max-w-4xl mx-auto">
+                <p class="font-serifEn text-white/95 tracking-[0.25em] sm:tracking-[0.35em] text-[clamp(0.6rem,2.2vw,0.95rem)] uppercase mb-[0.8vw] drop-shadow whitespace-nowrap">
                     Save The Date • Wedding Invitation
                 </p>
-                <h1 class="font-serifEn text-[clamp(1.55rem,6.5vw,4.2rem)] font-semibold text-white tracking-wide drop-shadow-md mb-1.5 sm:mb-3.5 whitespace-nowrap">
+                <h1 class="font-serifEn text-[clamp(1.45rem,6.4vw,4.2rem)] font-semibold text-white tracking-wide drop-shadow-md mb-[1.2vw] whitespace-nowrap leading-tight">
                     You-Sheng <span class="text-morandiGold font-normal italic">&amp;</span> Chia-Chen
                 </h1>
-                <div class="w-12 sm:w-16 h-[1px] bg-white/80 mx-auto mb-1.5 sm:mb-3"></div>
-                <p class="text-white/95 text-[11px] sm:text-base md:text-lg tracking-[0.14em] sm:tracking-[0.2em] font-light drop-shadow">
+                <div class="w-[clamp(2.5rem,8vw,4rem)] h-[1px] bg-white/80 mx-auto mb-[1.2vw]"></div>
+                <p class="text-white/95 text-[clamp(0.68rem,2.6vw,1.125rem)] tracking-[0.12em] sm:tracking-[0.2em] font-light drop-shadow whitespace-nowrap">
                     2027 . 04 . 24 &nbsp;|&nbsp; 在陽光與微風裡，邀您共赴這場溫暖之約
                 </p>
             </div>
@@ -536,7 +536,7 @@
                           class="w-full px-4 py-3 rounded-xl bg-creamBg/70 border border-morandiSage/30 focus:border-morandiGold focus:bg-white focus:outline-none transition-colors text-sm resize-none"></textarea>
                 <p class="mt-3 text-center text-xs sm:text-sm text-charcoal/75 leading-relaxed tracking-wider">
                     偷偷說...我們在現場準備了一點小驚喜，就先不劇透了~<br>
-                    期待與你相見，一起把這天過得開開心心。我們婚禮見！
+                    期待與你相見，一起把這天過得開開心心！我們婚禮見！
                 </p>
             </div>
 
