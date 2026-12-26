@@ -102,6 +102,25 @@
             background-position: right 1rem center;
             background-size: 1.1em;
         }
+
+        /* 封面幻燈片淡入淡出過場與微幅動態 */
+        .hero-slide {
+            transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hero-slide img {
+            transition: transform 6.5s ease-out;
+            filter: brightness(1.04) contrast(1.02);
+        }
+        .hero-slide.active-slide img {
+            transform: scale(1.03);
+        }
+
+        /* 主視覺文字多層柔和陰影，不需壓暗整張照片也能維持清晰立體感 */
+        .hero-text-shadow {
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.68),
+                         0 1px 4px rgba(0, 0, 0, 0.85),
+                         0 0 24px rgba(0, 0, 0, 0.35);
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-morandiGold/30 selection:text-charcoal">
@@ -120,29 +139,53 @@
         </div>
     </nav>
 
-    <!-- 3. 首頁封面區塊（等比例自適應縮放，手機放大縮小不跑版、不裁切） -->
+    <!-- 3. 首頁封面區塊（三張婚紗照自動輪播幻燈片 + 明亮自然光影，不裁切、文字清晰不跑版） -->
     <header id="hero" class="relative w-full m-0 p-0 bg-creamBg overflow-hidden">
         <div class="relative w-full m-0 p-0">
-            <!-- 完整原比例封面圖（隨螢幕寬度等比例縮放，不裁切） -->
-            <img src="https://i.postimg.cc/Z5swr3q0/0-142.jpg"
-                 alt="You-Sheng ＆ Chia-Chen 婚禮封面照片"
-                 class="w-full h-auto max-w-full m-0 p-0 block select-none align-top">
+            <!-- 幻燈片 1（作為容器高度基準，確保三張同比例照片完整呈現且不裁切） -->
+            <div class="hero-slide active-slide relative w-full opacity-100 z-0" data-slide="0">
+                <img src="https://i.postimg.cc/Z5swr3q0/0-142.jpg"
+                     alt="You-Sheng ＆ Chia-Chen 婚禮封面照片 1"
+                     class="w-full h-auto max-w-full m-0 p-0 block select-none align-top">
+            </div>
 
-            <!-- 柔和暗角漸層遮罩，讓白色字體清晰立體 -->
-            <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/35 to-black/65 pointer-events-none"></div>
+            <!-- 幻燈片 2（疊加於上方並透過淡入淡出切換） -->
+            <div class="hero-slide absolute inset-0 w-full h-full opacity-0 z-0 pointer-events-none" data-slide="1">
+                <img src="https://i.postimg.cc/5NkTrSHb/0-17.jpg"
+                     alt="You-Sheng ＆ Chia-Chen 婚禮封面照片 2"
+                     class="w-full h-full object-cover m-0 p-0 block select-none">
+            </div>
 
-            <!-- 主視覺標題（往下移動 1 公分，並維持流體字級隨照片等比例縮放） -->
-            <div class="absolute inset-x-0 top-[calc(44%+1cm)] -translate-y-1/2 z-10 flex flex-col items-center justify-center text-center px-[4vw] max-w-4xl mx-auto">
-                <p class="font-serifEn text-white/95 tracking-[0.25em] sm:tracking-[0.35em] text-[clamp(0.6rem,2.2vw,0.95rem)] uppercase mb-[0.8vw] drop-shadow whitespace-nowrap">
+            <!-- 幻燈片 3（疊加於上方並透過淡入淡出切換） -->
+            <div class="hero-slide absolute inset-0 w-full h-full opacity-0 z-0 pointer-events-none" data-slide="2">
+                <img src="https://i.postimg.cc/GpjjWbM6/0-249.jpg"
+                     alt="You-Sheng ＆ Chia-Chen 婚禮封面照片 3"
+                     class="w-full h-full object-cover m-0 p-0 block select-none">
+            </div>
+
+            <!-- 極輕薄柔和漸層，保留照片原本明亮溫暖色調，僅在文字周圍與底部微幅襯托 -->
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/15 to-black/35 z-[5] pointer-events-none"></div>
+            <div class="absolute inset-x-0 top-[calc(44%+1cm)] -translate-y-1/2 h-[38%] bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.28)_0%,rgba(0,0,0,0)_70%)] z-[5] pointer-events-none"></div>
+
+            <!-- 主視覺標題（固定於遮罩上方，維持流體字級隨照片等比例縮放） -->
+            <div class="absolute inset-x-0 top-[calc(44%+1cm)] -translate-y-1/2 z-10 flex flex-col items-center justify-center text-center px-[4vw] max-w-4xl mx-auto pointer-events-none">
+                <p class="font-serifEn text-white tracking-[0.25em] sm:tracking-[0.35em] text-[clamp(0.6rem,2.2vw,0.95rem)] uppercase mb-[0.8vw] hero-text-shadow whitespace-nowrap">
                     Save The Date • Wedding Invitation
                 </p>
-                <h1 class="font-serifEn text-[clamp(1.45rem,6.4vw,4.2rem)] font-semibold text-white tracking-wide drop-shadow-md mb-[1.2vw] whitespace-nowrap leading-tight">
+                <h1 class="font-serifEn text-[clamp(1.45rem,6.4vw,4.2rem)] font-semibold text-white tracking-wide hero-text-shadow mb-[1.2vw] whitespace-nowrap leading-tight">
                     You-Sheng <span class="text-morandiGold font-normal italic">&amp;</span> Chia-Chen
                 </h1>
-                <div class="w-[clamp(2.5rem,8vw,4rem)] h-[1px] bg-white/80 mx-auto mb-[1.2vw]"></div>
-                <p class="text-white/95 text-[clamp(0.68rem,2.6vw,1.125rem)] tracking-[0.12em] sm:tracking-[0.2em] font-light drop-shadow whitespace-nowrap">
+                <div class="w-[clamp(2.5rem,8vw,4rem)] h-[1px] bg-white/95 mx-auto mb-[1.2vw] shadow"></div>
+                <p class="text-white text-[clamp(0.68rem,2.6vw,1.125rem)] tracking-[0.12em] sm:tracking-[0.2em] font-medium hero-text-shadow whitespace-nowrap">
                     2027 . 04 . 24 &nbsp;|&nbsp; 在陽光與微風裡，邀您共赴這場溫暖之約
                 </p>
+            </div>
+
+            <!-- 幻燈片指示點（可點擊手動切換） -->
+            <div class="absolute bottom-3 sm:bottom-6 inset-x-0 z-20 flex items-center justify-center space-x-2.5" aria-label="封面照片切換">
+                <button type="button" class="slide-dot w-6 h-1.5 rounded-full bg-white transition-all duration-300 shadow" data-index="0" aria-label="第 1 張照片"></button>
+                <button type="button" class="slide-dot w-2 h-1.5 rounded-full bg-white/60 hover:bg-white transition-all duration-300 shadow" data-index="1" aria-label="第 2 張照片"></button>
+                <button type="button" class="slide-dot w-2 h-1.5 rounded-full bg-white/60 hover:bg-white transition-all duration-300 shadow" data-index="2" aria-label="第 3 張照片"></button>
             </div>
         </div>
     </header>
@@ -154,7 +197,7 @@
         <div class="w-12 h-[1.5px] bg-morandiGold mx-auto mb-8"></div>
         <p class="text-charcoal/80 leading-relaxed max-w-xl mx-auto text-sm sm:text-base tracking-wider mb-14">
             世界很吵，陽光很烈，但只要跟你並肩坐在一起，<br>
-            連平凡的午後都像一場浪漫電影。<br class="hidden sm:inline">
+            連平凡的午後都像一場浪漫電影。<br>
             距離我們步入禮堂、與您舉杯相聚的時刻還有：
         </p>
 
@@ -370,8 +413,9 @@
             <span class="font-serifEn text-morandiSage tracking-[0.3em] text-sm uppercase block mb-2">Attendance Reply</span>
             <h2 class="text-2xl sm:text-3xl font-semibold tracking-[0.15em] text-charcoal mb-3">婚禮出席回函</h2>
             <div class="w-12 h-[1.5px] bg-morandiGold mx-auto mb-4"></div>
-            <p class="text-sm text-charcoal/75 tracking-wider">
-                為了替您妥善安排席次與喜帖寄送，敬請填寫以下出席回函
+            <p class="text-sm text-charcoal/75 tracking-wider leading-relaxed">
+                為了替您妥善安排席次與喜帖寄送<br>
+                敬請填寫以下出席回函
             </p>
         </div>
 
@@ -577,6 +621,57 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // 0. 首頁封面三張照片自動幻燈片輪播邏輯
+            const slides = document.querySelectorAll('.hero-slide');
+            const dots = document.querySelectorAll('.slide-dot');
+            let currentSlide = 0;
+            let slideInterval;
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    if (i === index) {
+                        slide.classList.remove('opacity-0');
+                        slide.classList.add('opacity-100', 'active-slide');
+                    } else {
+                        slide.classList.remove('opacity-100', 'active-slide');
+                        slide.classList.add('opacity-0');
+                    }
+                });
+
+                dots.forEach((dot, i) => {
+                    if (i === index) {
+                        dot.classList.remove('w-2', 'bg-white/60');
+                        dot.classList.add('w-6', 'bg-white');
+                    } else {
+                        dot.classList.remove('w-6', 'bg-white');
+                        dot.classList.add('w-2', 'bg-white/60');
+                    }
+                });
+
+                currentSlide = index;
+            }
+
+            function nextSlide() {
+                const nextIndex = (currentSlide + 1) % slides.length;
+                showSlide(nextIndex);
+            }
+
+            function startSlideShow() {
+                slideInterval = setInterval(nextSlide, 5000);
+            }
+
+            if (slides.length > 0) {
+                startSlideShow();
+                dots.forEach((dot) => {
+                    dot.addEventListener('click', () => {
+                        const targetIndex = Number(dot.getAttribute('data-index'));
+                        clearInterval(slideInterval);
+                        showSlide(targetIndex);
+                        startSlideShow();
+                    });
+                });
+            }
+
             // 1. 倒數計時器邏輯 (目標時間：2027年04月24日 12:30:00)
             const targetDate = new Date("2027-04-24T12:30:00+08:00").getTime();
 
@@ -699,5 +794,3 @@
     </script>
 </body>
 </html>
-
-
